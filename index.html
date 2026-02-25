@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M & H Fence Co | Premium Fencing Solutions in Florida</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <meta name="description"
+        content="Professional fence installation and repair in Ocala, FL. Wood, vinyl, aluminum, chain link. Free quotes. Licensed & insured.">
+
+    <style>
+        :root {
+            --primary-bg: #1a1a1a;
+            --secondary-bg: #111111;
+
+            --accent: #C8860A;
+            --accent-hover: #a66f08;
+            --text-light: #ffffff;
+            --text-muted: #b3b3b3;
+            /* Increased contrast for accessibility */
+            --card-bg: #252525;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            line-height: 1.2;
+        }
+
+        a,
+        button,
+        .faq-question {
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            min-height: 48px;
+            /* Touch target size */
+            min-width: 48px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border: 2px solid #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--text-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(17, 17, 17, 0.95);
+            padding: 0.8rem 0;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #333;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            padding: 0.5rem;
+            /* Touch targets */
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .phone-link {
+            font-weight: 800;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 0.55rem 1.1rem;
+            border-radius: 999px;
+            border: 1.5px solid var(--accent);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.04);
+            letter-spacing: 0.02em;
+            backdrop-filter: blur(6px);
+        }
+
+        .phone-link:hover {
+            background: var(--accent);
+            color: #0b0b0b;
+            transform: translateY(-1px);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(26, 26, 26, 0.4), rgba(26, 26, 26, 0.8)),
+            url('{{heroImage}}');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--secondary-bg);
+            padding: 3rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        /* Services */
+        .section-padding {
+            padding: 8rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title .underline {
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Why Choose Us */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(45deg, #222, #333);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-placeholder::after {
+            content: "";
+        }
+
+        .bullet-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .bullet-list svg {
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* How It Works */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .process-step {
+            position: relative;
+        }
+
+        .step-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: rgba(200, 134, 10, 0.1);
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        .process-step h3 {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 1rem;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .pricing-card.popular {
+            border-color: var(--accent);
+            transform: scale(1.05);
+            background: #2a2a2a;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1.5rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        /* Testimonials */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: #222;
+            padding: 2.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-quote {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .customer-info h4 {
+            color: var(--text-light);
+        }
+
+        .customer-info p {
+            font-size: 0.85rem;
+            color: var(--accent);
+        }
+
+        /* Service Areas */
+        .area-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .area-pill {
+            background: var(--card-bg);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid #333;
+            font-size: 0.9rem;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #333;
+        }
+
+        .faq-question {
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+            font-family: inherit;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            opacity: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding-bottom: 1.5rem;
+            opacity: 1;
+        }
+
+        .faq-item.active svg {
+            transform: rotate(180deg);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--secondary-bg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: 2px solid var(--accent);
+            border-color: transparent;
+        }
+
+        /* Footer */
+        footer {
+            padding: 5rem 0 2rem;
+            background: #0a0a0a;
+            border-top: 1px solid #222;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-info h3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-copy {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #222;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 1024px) {
+
+            .split-layout,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .section-padding {
+                padding: 5rem 0;
+            }
+
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav aria-label="Main Navigation">
+                <a href="#" class="logo" aria-label="Home">M & H Fence Co</a>
+                <ul class="nav-links">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact" class="phone-link">(352) 966-7444</a></li>
+                </ul>
+                <a href="#contact" class="btn btn-primary" style="padding: 0.8rem 1.5rem; font-size: 0.8rem;"
+                    aria-label="Get Free Quote">Free Quote</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1 class="reveal">Solid Fences.<wbr>Fair Prices.<wbr>Local Guys.</h1>
+            <p class="reveal" style="max-width: 760px; margin-left: auto; margin-right: auto;">
+                Ocala homeowners, horse properties & farms — honest work that stands up to hurricane season. No
+                luxury markups, ever.
+            </p>
+            <div class="hero-btns reveal">
+                <a href="#contact" class="btn btn-primary" aria-label="Get Your Free Estimate">📋 Get My Free Estimate</a>
+                <a href="tel:3529667444" class="btn btn-secondary" aria-label="Call Us Now">📞 (352) 966-7444</a>
+            </div>
+            <p class="reveal hero-phone" style="margin-top:1rem; color:#e6e6e6; font-weight:600;">
+                📞 Call now: <a href="tel:3529667444" style="color:#fff; text-decoration:underline;">(352) 966-7444</a>
+            </p>
+        </div>
+    </section>
+
+    {{capabilitiesSection}}
+
+    <!-- Stats Bar / Trust Strip -->
+    <section class="stats-bar" style="background:#0f0f0f; border-top:1px solid #222;">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <h3>800+</h3>
+                    <p>Fences Installed</p>
+                </div>
+                <div class="stat-item reveal">
+                    <h3>15+</h3>
+                    <p>Years in Ocala</p>
+                </div>
+                <div class="stat-item reveal">
+                    <h3>5★</h3>
+                    <p>Google Rating (7 Reviews)</p>
+                </div>
+                <div class="stat-item reveal">
+                    <h3>100%</h3>
+                    <p>Satisfaction Guaranteed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Vinyl spotlight + grid -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Every Fence Type, Done Right</h2>
+                <div class="underline"></div>
+            </div>
+
+            <div class="split-layout" style="margin-bottom:4rem;">
+                <div class="reveal">
+                    <h3 style="font-size:2rem; margin-bottom:1rem; color:var(--accent);">Vinyl Fences That Stay Beautiful Year After Year</h3>
+                    <p style="color:var(--text-muted); max-width:520px;">We build hurricane-ready vinyl that won’t yellow, warp, or rattle. Pool-safe, HOA-compliant, and backed by manufacturer warranties.</p>
+                    <div style="margin-top:1.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
+                        <a href="#contact" class="btn btn-primary" aria-label="Get a Vinyl Quote">Get a Vinyl Quote →</a>
+                        <a href="tel:3529667444" class="btn btn-outline" aria-label="Call About Vinyl">Talk Vinyl</a>
+                    </div>
+                </div>
+                <div class="reveal" style="text-align:center;">
+                    <img src="/images/vinyl.png" alt="Vinyl fencing" style="width:100%; max-width:460px; border-radius:12px; box-shadow:0 12px 36px rgba(0,0,0,0.25);">
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">🔲</div>
+                    <h3>Wood Privacy</h3>
+                    <p>Pressure-treated pine with hurricane-ready posts and hardware. Perfect for Florida backyards.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🏳️</div>
+                    <h3>Vinyl Privacy</h3>
+                    <p>Low-maintenance PVC with UV inhibitors and reinforced rails for long life.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🏛️</div>
+                    <h3>Aluminum / Pool</h3>
+                    <p>Elegant, code-compliant pool and perimeter fencing for upscale communities.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">⛓️</div>
+                    <h3>Chain Link</h3>
+                    <p>Cost-effective containment with galvanized or black vinyl options.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🐎</div>
+                    <h3>Farm & Ranch</h3>
+                    <p>Four-board, no-climb, and hot-wire options for horses and acreage.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🛠️</div>
+                    <h3>Repairs</h3>
+                    <p>Storm damage, leaning posts, gate issues—fast local fixes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section-padding" style="background-color: var(--secondary-bg);">
+        <div class="container">
+            <div class="split-layout">
+                <div class="reveal">
+                    <img src="{{heroImage}}" alt="M & H Fence Co Projects"
+                        style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                </div>
+                <div class="reveal">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Quality Craftsmanship You Can Count On</h2>
+                    <ul class="bullet-list">
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Local Ocala-based professional crew</span>
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Free estimates always - zero hidden fees</span>
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>10-year workmanship warranty</span>
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>We handle ALL HOA approvals and county permits</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>The Seamless Process</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="process-grid">
+                <div class="process-step reveal">
+                    <div class="step-number" aria-hidden="true">01</div>
+                    <h3>Free Quote & Consultation</h3>
+                    <p>We visit your property, take precise measurements, hear your goals, and provide a written quote.
+                    </p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number" aria-hidden="true">02</div>
+                    <h3>Permits & Installation</h3>
+                    <p>Our team handles the local permitting. Once approved, most home installations are finished within
+                        48 hours.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number" aria-hidden="true">03</div>
+                    <h3>Final Walkthrough</h3>
+                    <p>We don't leave until a final walkthrough ensures you're 100% satisfied. Your property is secure
+                        and beautiful.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section-padding" style="background: var(--secondary-bg);">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Transparent Pricing Tiers</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <h3>Basic</h3>
+                    <p>Chain Link / Utility</p>
+                    <div class="price">$18<span>/ft</span></div>
+                    <ul style="margin-bottom: 2rem; color: var(--text-muted);">
+                        <li>Galvanized Steel</li>
+                        <li>Professional Install</li>
+                        <li>4ft or 6ft heights</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" aria-label="Get Basic Fence Quote">Get Quote</a>
+                </div>
+                <div class="pricing-card popular reveal">
+                    <div class="badge" aria-label="Most Popular Package">MOST POPULAR</div>
+                    <h3>Standard</h3>
+                    <p>Wood or Vinyl Privacy</p>
+                    <div class="price">$28<span>/ft</span></div>
+                    <ul style="margin-bottom: 2rem; color: var(--text-muted);">
+                        <li>Premium Materials</li>
+                        <li>Full Privacy Design</li>
+                        <li>Gate Included</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" aria-label="Get Standard Fence Quote">Get Quote</a>
+                </div>
+                <div class="pricing-card reveal">
+                    <h3>Premium</h3>
+                    <p>Aluminum / Decorative</p>
+                    <div class="price">$42<span>/ft</span></div>
+                    <ul style="margin-bottom: 2rem; color: var(--text-muted);">
+                        <li>Powder Coated Finish</li>
+                        <li>Lifetime Warranty</li>
+                        <li>Custom Design & Layout</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" aria-label="Get Premium Fence Quote">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- No Surprises -->
+    <section class="section-padding" style="background:#0f0f0f; border-top:1px solid #222; border-bottom:1px solid #222;">
+        <div class="container">
+            <div class="split-layout" style="gap:3rem;">
+                <div class="reveal">
+                    <h2 style="font-size:2.4rem; margin-bottom:1rem;">No Surprises. Ever.</h2>
+                    <p style="color:var(--text-muted); margin-bottom:1.5rem;">Transparent quotes, permit handling, and timelines you can plan around. We price like neighbors, not luxury contractors.</p>
+                    <ul class="bullet-list" style="margin-top:1rem;">
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Written quotes with materials + labor broken out.</span>
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>We pull permits and coordinate inspections.</span>
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Installation scheduled and finished in 1–3 days for most homes.</span>
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>No luxury markups — fair local pricing.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="reveal" style="background:var(--card-bg); border:1px solid #333; padding:2.5rem; border-radius:10px;">
+                    <h3 style="margin-bottom:1rem; color:var(--accent);">Your Neighborhood Deserves a Better Fence</h3>
+                    <p style="color:var(--text-muted); margin-bottom:1rem;">Engineered for Florida weather: hurricane-rated posts, stainless hardware, and pro-set concrete footers.</p>
+                    <p style="color:var(--text-muted); margin-bottom:1rem;">We plan for HOA, pools, and livestock from day one so approvals move fast.</p>
+                    <a href="#contact" class="btn btn-primary" aria-label="Schedule My Free Estimate" style="margin-top:1rem;">Schedule My Free Estimate</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Local Radius -->
+    <section class="section-padding" style="background:var(--secondary-bg); border-bottom:1px solid #222;">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>We Stay Local to Keep Costs Down</h2>
+                <p style="margin-top:0.8rem; color:var(--text-muted); max-width:640px; margin-left:auto; margin-right:auto;">Serving Ocala and nearby communities so crews, trucks, and materials stay close — faster installs, lower overhead, better communication.</p>
+            </div>
+            <div class="area-pills reveal" style="max-width:900px;">
+                <span class="area-pill">Ocala</span>
+                <span class="area-pill">The Villages</span>
+                <span class="area-pill">Gainesville</span>
+                <span class="area-pill">Inverness</span>
+                <span class="area-pill">Crystal River</span>
+                <span class="area-pill">Leesburg</span>
+                <span class="area-pill">Dunnellon</span>
+                <span class="area-pill">Belleview</span>
+                <span class="area-pill">Summerfield</span>
+                <span class="area-pill">Wildwood</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>What Your Neighbors Say</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal">
+                    <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="testimonial-quote">"They finished our 200ft vinyl fence in just two days. The crew was
+                        respectful and left the yard cleaner than they found it. Best in Ocala!"</p>
+                    <div class="customer-info">
+                        <h4>Mike T.</h4>
+                        <p>Silver Springs Shores</p>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="testimonial-quote">"Needed a specific fence for our HOA. They knew the requirements
+                        perfectly and handled all the paperwork. Absolutely stress-free experience."</p>
+                    <div class="customer-info">
+                        <h4>Jennifer R.</h4>
+                        <p>On Top of the World</p>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="testimonial-quote">"Quality work on our board-on-board wood fence. It’s sturdy, straight,
+                        and provides perfect privacy for our pool area. Highly recommend."</p>
+                    <div class="customer-info">
+                        <h4>Carlos M.</h4>
+                        <p>SE Ocala</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Frequently Asked Questions</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="faq-container reveal">
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Do I need a permit for a fence in Florida?</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, most residential fences require a permit from the local county building department. We
+                            handle the entire permitting process for you to ensure your project is 100% code-compliant.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How long does installation take?</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Most residential jobs are completed within 1-3 days once materials are on-site and permits
+                            are cleared, depending on the linear footage and fence type.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Do you require a deposit?</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>On most residential projects we collect a modest materials deposit to lock pricing and reserve your installation window; balance is due at completion after walkthrough.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Wood vs vinyl — which holds up better in Florida humidity?</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Vinyl is superior for longevity in Florida as it doesn't rot, warp, fade easily, or attract
+                            termites. However, our pressure-treated wood fences are rated for ground contact and last
+                            many years if properly sealed and maintained.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Can you match my strict HOA fence requirements?</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely. We are familiar with most major master-planned communities in the area. We ensure
+                            materials, height, and styles match their strict architectural guidelines and help supply
+                            docs for your ARC approval.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What happens if my fence is damaged in a hurricane?</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We build our fences to meet or exceed local Florida wind load codes. If extreme weather
+                            damage occurs, we offer priority repair services for our existing client base to secure
+                            their properties fast.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="reveal">
+                    <h2 style="font-size: 3rem; margin-bottom: 1.5rem;">Ready to Get Your Free Quote?</h2>
+                    <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 2rem;">No pressure. No
+                        obligation. We'll come to you and provide a detailed estimate for your project.</p>
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--accent);">
+                        (352) 966-7444
+                    </div>
+                </div>
+                <div class="reveal">
+                    <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" aria-label="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email Address" aria-label="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <select aria-label="Fence Type Interest">
+                                <option value="" disabled selected>Fence Type Interest</option>
+                                <option>Wood Privacy</option>
+                                <option>Vinyl</option>
+                                <option>Aluminum</option>
+                                <option>Chain Link</option>
+                                <option>Repair</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Tell us about your project..."
+                                aria-label="Project Details"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" aria-label="Send Quote Request">Send
+                            Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3 class="logo">M & H Fence Co</h3>
+                    <p style="color: var(--text-muted); margin-top: 1rem;">The region's premier choice for residential
+                        and commercial fencing solutions.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul style="margin-top: 1.5rem; color: var(--text-muted); display: grid; gap: 0.5rem;">
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Us</h4>
+                    <p style="margin-top: 1.5rem; color: var(--text-muted);">
+                        Ocala, FL<br>
+                        contact@mhfenceco.com<br>
+                        (352) 966-7444
+                    </p>
+                </div>
+            </div>
+            <div class="footer-copy">
+                <p>Licensed Fence Contractor — Serving Florida</p>
+                <p style="margin-top: 0.5rem;">&copy; 2024 M & H Fence Co. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky Header Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (!header) return;
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && entry.target && entry.target.classList) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            if (el) observer.observe(el);
+        });
+
+        // FAQ Accordion Logic with ARIA states
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                if (!item || !item.classList) return;
+
+                const isActive = item.classList.contains('active');
+
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(i => {
+                    if (i && i.classList) {
+                        i.classList.remove('active');
+                        const q = i.querySelector('.faq-question');
+                        if (q) q.setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                    question.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
